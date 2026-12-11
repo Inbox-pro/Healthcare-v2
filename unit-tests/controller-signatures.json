@@ -1,0 +1,1815 @@
+{
+  "AmbulanceController": [
+    {
+      "method": "GET",
+      "route": "/ambulances",
+      "name": "listAmbulances",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ambulances/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ambulances/:id",
+      "name": "getAmbulanceById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ambulances",
+      "name": "createAmbulance",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ambulances/:id",
+      "name": "updateAmbulance",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ambulances/:id/status",
+      "name": "updateStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ambulances/:id/dispatch",
+      "name": "dispatchAmbulance",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/ambulances/:id",
+      "name": "deleteAmbulance",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "AppController": [
+    {
+      "method": "GET",
+      "route": "/",
+      "name": "getRoot",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "name": "getHealth",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/health/live",
+      "name": "getLive",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/health/ready",
+      "name": "getReady",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "AppointmentsController": [
+    {
+      "method": "GET",
+      "route": "/appointments",
+      "name": "listAppointments",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/appointments/:id",
+      "name": "getAppointmentById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/appointments",
+      "name": "createAppointment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/appointments/:id",
+      "name": "updateAppointment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/appointments/:id/status",
+      "name": "updateAppointmentStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/appointments/:id",
+      "name": "deleteAppointment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "AuditController": [
+    {
+      "method": "GET",
+      "route": "/audit-logs",
+      "name": "listLogs",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/audit-logs/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "AuthController": [
+    {
+      "method": "GET",
+      "route": "/auth/bootstrap/status",
+      "name": "getBootstrapStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/bootstrap/super-admin",
+      "name": "createInitialSuperAdmin",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/register",
+      "name": "register",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "name": "login",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/refresh",
+      "name": "refresh",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/logout",
+      "name": "logout",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "name": "getProfile",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/auth/profile",
+      "name": "getProfile",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/forgot-password",
+      "name": "forgotPassword",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/auth/verify-reset-token",
+      "name": "verifyResetToken",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/verify-reset-token",
+      "name": "verifyResetTokenPost",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/reset-password",
+      "name": "resetPassword",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/change-password",
+      "name": "changePassword",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "BillingController": [
+    {
+      "method": "GET",
+      "route": "/billing/invoices",
+      "name": "listInvoices",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/billing/invoices/:id",
+      "name": "getInvoiceById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/billing/invoices",
+      "name": "createInvoice",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/billing/invoices/:id/payments",
+      "name": "recordPayment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/billing/invoices/:id/void",
+      "name": "voidInvoice",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/billing/payments",
+      "name": "listPayments",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "BloodBankController": [
+    {
+      "method": "GET",
+      "route": "/blood-bank/stock",
+      "name": "listStock",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/blood-bank/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/blood-bank/stock/:id",
+      "name": "getStockById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/blood-bank/stock",
+      "name": "createStock",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/blood-bank/stock/:id",
+      "name": "updateStock",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/blood-bank/stock/:id/units",
+      "name": "adjustUnits",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "ConsultationsController": [
+    {
+      "method": "GET",
+      "route": "/consultations",
+      "name": "listConsultations",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/consultations/:id",
+      "name": "getConsultationById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/consultations",
+      "name": "createConsultation",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/consultations/finalize",
+      "name": "finalizeConsultation",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/consultations/:id",
+      "name": "updateConsultation",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/consultations/:id/status",
+      "name": "updateConsultationStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/consultations/:id",
+      "name": "deleteConsultation",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "DashboardController": [
+    {
+      "method": "GET",
+      "route": "/dashboard/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/dashboard/weekly-trend",
+      "name": "getWeeklyTrend",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/dashboard/traffic-trend",
+      "name": "getTrafficTrend",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/dashboard/monthly-financials",
+      "name": "getMonthlyFinancials",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/dashboard/department-stats",
+      "name": "getDepartmentStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "DepartmentsController": [
+    {
+      "method": "GET",
+      "route": "/departments",
+      "name": "listDepartments",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/departments/:id",
+      "name": "getDepartmentById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/departments",
+      "name": "createDepartment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/departments/:id",
+      "name": "updateDepartment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/departments/:id",
+      "name": "deleteDepartment",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "DoctorAvailabilityController": [
+    {
+      "method": "GET",
+      "route": "/doctors/:doctorId/availability",
+      "name": "getAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/doctors/:doctorId/availability/slots",
+      "name": "getAvailableSlots",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/doctors/:doctorId/availability",
+      "name": "setAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:doctorId/availability",
+      "name": "updateAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:doctorId/availability/deactivate",
+      "name": "deactivateAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/doctors/:doctorId/availability",
+      "name": "deleteAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/doctors/:doctorId/availability",
+      "name": "listAvailabilities",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/doctors/:doctorId/availability/:doctorId",
+      "name": "getAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/doctors/:doctorId/availability/:doctorId/slots",
+      "name": "getAvailableSlots",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/doctors/:doctorId/availability/:doctorId",
+      "name": "setAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:doctorId/availability/:doctorId",
+      "name": "updateAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:doctorId/availability/:doctorId/deactivate",
+      "name": "deactivateAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/doctors/:doctorId/availability/:doctorId",
+      "name": "deleteAvailability",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "DoctorsController": [
+    {
+      "method": "GET",
+      "route": "/doctors",
+      "name": "listDoctors",
+      "params": "req.user, {\n      department,\n      isAvailable: isAvailable !== undefined ? isAvailable === 'true' : undefined,\n      isBlocked: isBlocked !== undefined ? isBlocked === 'true' : undefined,\n      search,\n      limit: limit ? parseInt(limit, 10",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/doctors/:id",
+      "name": "getDoctorById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/doctors",
+      "name": "createDoctor",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:id",
+      "name": "updateDoctor",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/doctors/:id/block",
+      "name": "blockDoctor",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/doctors/:id",
+      "name": "deleteDoctor",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "DocumentsController": [
+    {
+      "method": "GET",
+      "route": "/documents",
+      "name": "listDocuments",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/documents/:id",
+      "name": "getDocumentById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/documents",
+      "name": "createDocument",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/documents/:id",
+      "name": "deleteDocument",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "EmergencyController": [
+    {
+      "method": "GET",
+      "route": "/emergency/cases",
+      "name": "listCases",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/emergency/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/emergency/cases/:id",
+      "name": "getCaseById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/emergency/cases",
+      "name": "createCase",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/emergency/cases/:id/status",
+      "name": "updateStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/emergency/cases/:id/triage",
+      "name": "updateTriage",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/emergency/cases/:id/transfer",
+      "name": "transferCase",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "HospitalsController": [
+    {
+      "method": "GET",
+      "route": "/hospitals",
+      "name": "listHospitals",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/hospitals/current/settings",
+      "name": "getCurrentSettings",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/hospitals/current/settings",
+      "name": "updateCurrentSettings",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/hospitals/:id",
+      "name": "getHospitalById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/hospitals",
+      "name": "createHospital",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/hospitals/:id",
+      "name": "updateHospital",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/hospitals/:id",
+      "name": "deleteHospital",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "InsuranceController": [
+    {
+      "method": "GET",
+      "route": "/insurance/claims",
+      "name": "listClaims",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/insurance/claims/stats",
+      "name": "getClaimsStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/insurance/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/insurance/claims/:id",
+      "name": "getClaimById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/insurance/claims",
+      "name": "createClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/insurance/claims/:id/status",
+      "name": "updateClaimStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/insurance/claims/:id",
+      "name": "updateClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/insurance/claims/:id",
+      "name": "deleteClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/insurance",
+      "name": "listRootClaims",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/insurance",
+      "name": "createRootClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/insurance/:id",
+      "name": "getRootClaimById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/insurance/:id",
+      "name": "updateRootClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/insurance/:id",
+      "name": "deleteRootClaim",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "IpdController": [
+    {
+      "method": "GET",
+      "route": "/ipd/admissions",
+      "name": "listAdmissions",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/admissions/:id",
+      "name": "getAdmissionById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/admissions",
+      "name": "createAdmission",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/admissions/:id",
+      "name": "updateAdmission",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/admissions/:id/status",
+      "name": "updateAdmissionStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/beds",
+      "name": "listBeds",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/beds/:id",
+      "name": "getBedById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/beds",
+      "name": "createBed",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/beds/:id",
+      "name": "updateBed",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/beds/:id/status",
+      "name": "updateBedStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/ipd/beds/:id",
+      "name": "deleteBed",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/admissions/:id/bed",
+      "name": "assignBed",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/admissions/:id/transfer",
+      "name": "transferPatient",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/rooms",
+      "name": "listRooms",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/rooms/:id",
+      "name": "getRoomById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/rooms",
+      "name": "createRoom",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/rooms/:id",
+      "name": "updateRoom",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/ipd/rooms/:id",
+      "name": "deleteRoom",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/admissions/:id/vitals",
+      "name": "listVitals",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/admissions/:id/vitals",
+      "name": "recordVitals",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/vitals/:id",
+      "name": "updateVital",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/ipd/admissions/:id/discharge",
+      "name": "getDischargeSummary",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/ipd/admissions/:id/discharge",
+      "name": "createDischargeSummary",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/discharge/:id",
+      "name": "updateDischargeSummary",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/ipd/discharge/:id/status",
+      "name": "updateDischargeStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "LaboratoryController": [
+    {
+      "method": "GET",
+      "route": "/laboratory/dashboard",
+      "name": "getDashboardMetrics",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/categories",
+      "name": "listCategories",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/categories/:id",
+      "name": "getCategoryById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/laboratory/categories",
+      "name": "createCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/categories/:id",
+      "name": "updateCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/laboratory/categories/:id",
+      "name": "deleteCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/tests",
+      "name": "listTests",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/tests/:id",
+      "name": "getTestById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/laboratory/tests",
+      "name": "createTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/tests/:id",
+      "name": "updateTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/laboratory/tests/:id",
+      "name": "deleteTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/orders",
+      "name": "listOrders",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/orders/:id",
+      "name": "getOrderById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/laboratory/orders",
+      "name": "createOrder",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/orders/:id",
+      "name": "updateOrder",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/orders/:id/status",
+      "name": "updateOrderStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/samples",
+      "name": "listSamples",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/samples/:id",
+      "name": "getSampleById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/laboratory/orders/:id/sample",
+      "name": "collectSample",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/results",
+      "name": "listResults",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/laboratory/results/:id",
+      "name": "getResultById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/laboratory/results",
+      "name": "createResult",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/results/:id",
+      "name": "updateResult",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/laboratory/results/:id/status",
+      "name": "updateResultStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "NotificationsController": [
+    {
+      "method": "GET",
+      "route": "/notifications",
+      "name": "listNotifications",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/notifications/unread-count",
+      "name": "getUnreadCount",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/notifications/read-all",
+      "name": "markAllAsRead",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/notifications/:id/read",
+      "name": "markAsRead",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/notifications",
+      "name": "createNotification",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/notifications/:id",
+      "name": "deleteNotification",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "NursesController": [
+    {
+      "method": "GET",
+      "route": "/nurses",
+      "name": "listNurses",
+      "params": "req.user, {\n      department,\n      assignedWard,\n      shift,\n      search,\n      limit: limit ? parseInt(limit, 10",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/nurses/:id",
+      "name": "getNurseById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/nurses",
+      "name": "createNurse",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/nurses/:id",
+      "name": "updateNurse",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/nurses/:id",
+      "name": "deleteNurse",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "OperationTheatreController": [
+    {
+      "method": "GET",
+      "route": "/operation-theatre",
+      "name": "listOT",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/operation-theatre/stats",
+      "name": "getStats",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/operation-theatre/:id",
+      "name": "getOTById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/operation-theatre",
+      "name": "createOT",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/operation-theatre/:id",
+      "name": "updateOT",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/operation-theatre/:id/status",
+      "name": "updateStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/operation-theatre/:id/checklist",
+      "name": "updateChecklist",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/operation-theatre/:id",
+      "name": "deleteOT",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "PatientsController": [
+    {
+      "method": "GET",
+      "route": "/patients",
+      "name": "listPatients",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/patients/:id",
+      "name": "getPatientById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/patients",
+      "name": "createPatient",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/patients/:id/portal-account",
+      "name": "createPortalAccount",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/patients/:id",
+      "name": "updatePatient",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/patients/:id/status",
+      "name": "updatePatientStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/patients/:id",
+      "name": "deletePatient",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "PharmacyController": [
+    {
+      "method": "GET",
+      "route": "/pharmacy/dashboard",
+      "name": "getDashboardMetrics",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/categories",
+      "name": "listCategories",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/categories/:id",
+      "name": "getCategoryById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/categories",
+      "name": "createCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/pharmacy/categories/:id",
+      "name": "updateCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/pharmacy/categories/:id",
+      "name": "deleteCategory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/suppliers",
+      "name": "listSuppliers",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/suppliers/:id",
+      "name": "getSupplierById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/suppliers",
+      "name": "createSupplier",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/pharmacy/suppliers/:id",
+      "name": "updateSupplier",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/medicines",
+      "name": "listMedicines",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/medicines/:id",
+      "name": "getMedicineById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/medicines",
+      "name": "createMedicine",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/pharmacy/medicines/:id",
+      "name": "updateMedicine",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/pharmacy/medicines/:id",
+      "name": "deleteMedicine",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/batches",
+      "name": "listBatches",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/batches",
+      "name": "createBatch",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/stock",
+      "name": "listStock",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/stock/movements",
+      "name": "listStockMovements",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/stock/movements",
+      "name": "createStockMovement",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/pharmacy/dispense/:prescriptionId",
+      "name": "dispensePrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/transactions",
+      "name": "listTransactions",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/transactions/:id",
+      "name": "getTransactionById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/pharmacy/inventory",
+      "name": "listInventory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/pharmacy/inventory/:id",
+      "name": "updateInventory",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "MedicationsController": [
+    {
+      "method": "GET",
+      "route": "/medications",
+      "name": "listMedications",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/medications/:id",
+      "name": "getMedicationById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "PrescriptionsController": [
+    {
+      "method": "GET",
+      "route": "/prescriptions",
+      "name": "listPrescriptions",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/prescriptions/:id",
+      "name": "getPrescriptionById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/prescriptions",
+      "name": "createPrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/prescriptions/:id",
+      "name": "updatePrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/prescriptions/:id/issue",
+      "name": "issuePrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/prescriptions/:id/cancel",
+      "name": "cancelPrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/prescriptions/:id/status",
+      "name": "updatePrescriptionStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/prescriptions/:id",
+      "name": "deletePrescription",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "RadiologyController": [
+    {
+      "method": "GET",
+      "route": "/radiology/tests",
+      "name": "listTests",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/radiology/tests/:id",
+      "name": "getTestById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/tests",
+      "name": "createTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/radiology/tests/:id",
+      "name": "updateTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/radiology/tests/:id",
+      "name": "deleteTest",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/radiology/orders",
+      "name": "listOrders",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/radiology/orders/:id",
+      "name": "getOrderById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/orders",
+      "name": "createOrder",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/radiology/orders/:id",
+      "name": "updateOrder",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/radiology/orders/:id/status",
+      "name": "updateOrderStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/orders/:id/schedule",
+      "name": "scheduleOrder",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/orders/:id/start",
+      "name": "startProcedure",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/orders/:id/complete",
+      "name": "completeProcedure",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/radiology/reports",
+      "name": "listReports",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/radiology/reports/:id",
+      "name": "getReportById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/radiology/reports",
+      "name": "createReport",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/radiology/reports/:id",
+      "name": "updateReport",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/radiology/reports/:id/status",
+      "name": "updateReportStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "StaffController": [
+    {
+      "method": "GET",
+      "route": "/staff",
+      "name": "listStaff",
+      "params": "req.user, {\n      role,\n      department,\n      status,\n      search,\n      limit: limit ? parseInt(limit, 10",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/staff/:id",
+      "name": "getStaffById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/staff",
+      "name": "createStaff",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/staff/:id",
+      "name": "updateStaff",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/staff/:id",
+      "name": "deleteStaff",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ],
+  "UsersController": [
+    {
+      "method": "GET",
+      "route": "/users",
+      "name": "listUsers",
+      "params": "req.user, {\n      role,\n      status,\n      search,\n      limit: limit ? parseInt(limit, 10",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "GET",
+      "route": "/users/:id",
+      "name": "getUserById",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "POST",
+      "route": "/users",
+      "name": "createUser",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/users/:id",
+      "name": "updateUser",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "PATCH",
+      "route": "/users/:id/status",
+      "name": "updateUserStatus",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    },
+    {
+      "method": "DELETE",
+      "route": "/users/:id",
+      "name": "deleteUser",
+      "params": "",
+      "serviceCall": "custom/multiple"
+    }
+  ]
+}

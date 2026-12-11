@@ -1,0 +1,46 @@
+{
+  "patient": {
+    "firstName": "LoadTest",
+    "lastName": "BenchmarkPatient",
+    "email": "loadtest.patient@hms.local",
+    "phone": "+15551234567",
+    "gender": "Female",
+    "dateOfBirth": "1992-05-15",
+    "bloodGroup": "O+",
+    "address": "123 Benchmark Way, Medical District",
+    "status": "ACTIVE"
+  },
+  "appointment": {
+    "type": "General",
+    "reason": "Routine Load Test Consultation",
+    "priority": "Normal",
+    "status": "SCHEDULED"
+  },
+  "department": {
+    "name": "Performance Testing Dept",
+    "code": "PT01",
+    "description": "Benchmark Department for API load testing",
+    "isClinical": true,
+    "status": "ACTIVE"
+  },
+  "vitals": {
+    "bloodPressureSystolic": 120,
+    "bloodPressureDiastolic": 80,
+    "heartRate": 72,
+    "temperature": 98.6,
+    "respiratoryRate": 16,
+    "oxygenSaturation": 98
+  },
+  "billingInvoice": {
+    "dueDate": "2026-11-30T00:00:00.000Z",
+    "items": [
+      {
+        "description": "Clinical Consultation Fee",
+        "quantity": 1,
+        "unitPrice": 120.00
+      }
+    ],
+    "taxRatePercent": 8.5
+  }
+}
+

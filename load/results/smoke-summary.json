@@ -1,0 +1,847 @@
+{
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 22603.2349,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "custom_failure_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 105,
+        "rate": 0
+      }
+    },
+    "checks": {
+      "values": {
+        "rate": 1,
+        "passes": 301,
+        "fails": 0
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 36354,
+        "rate": 1608.353855580203
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 0.4417259842519683,
+        "min": 0,
+        "med": 0.4906,
+        "max": 1.2711,
+        "p(90)": 0.9794400000000002,
+        "p(95)": 1.04693
+      },
+      "type": "trend"
+    },
+    "custom_api_duration": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "avg": 13.993813333333334,
+        "min": 0.5083,
+        "med": 15.268,
+        "max": 76.6758,
+        "p(90)": 21.835260000000005,
+        "p(95)": 29.006419999999995
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "p(90)": 3285.62086,
+        "p(95)": 3314.3503299999998,
+        "avg": 3229.0335571428577,
+        "min": 3182.9939,
+        "med": 3209.9209,
+        "max": 3343.0798
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0.3096901850982401,
+        "count": 7
+      }
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "avg": 11.846811811023617,
+        "min": 0.5043,
+        "med": 12.5157,
+        "max": 75.4254,
+        "p(90)": 21.041900000000002,
+        "p(95)": 28.776019999999985
+      },
+      "type": "trend"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "avg": 12.288537795275587,
+        "min": 0.5043,
+        "med": 13.1517,
+        "max": 76.6758,
+        "p(90)": 21.54984,
+        "p(95)": 28.91497999999999
+      },
+      "type": "trend"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "avg": 0.016909448818897638,
+        "min": 0,
+        "med": 0,
+        "max": 2.1475,
+        "p(90)": 0
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_duration": {
+      "thresholds": {
+        "avg<200": {
+          "ok": true
+        },
+        "p(95)<300": {
+          "ok": true
+        },
+        "p(99)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 12.288537795275587,
+        "min": 0.5043,
+        "med": 13.1517,
+        "max": 76.6758,
+        "p(90)": 21.54984,
+        "p(95)": 28.91497999999999
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 1,
+        "max": 1,
+        "value": 1
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 127,
+        "rate": 5.618664786782356
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 127,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "custom_success_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 105,
+        "fails": 0
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 19.8811,
+        "max": 2312.3783,
+        "p(90)": 2184.9421,
+        "p(95)": 2219.1121,
+        "avg": 742.8979714285715,
+        "min": 7.205
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 692007,
+        "rate": 30615.39655989683
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.012693700787401575,
+        "min": 0,
+        "med": 0,
+        "max": 1.6121,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    }
+  },
+  "root_group": {
+    "checks": [],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+        {
+          "path": "::01. Core Health Probes",
+          "id": "5665353eb28b5328616ca211aa89824e",
+          "groups": [],
+          "checks": [
+              {
+                "id": "d3dc0f3e54ec87ed83399574b375c8a0",
+                "passes": 7,
+                "fails": 0,
+                "name": "Root Status: status is 2xx (200)",
+                "path": "::01. Core Health Probes::Root Status: status is 2xx (200)"
+              },
+              {
+                "passes": 6,
+                "fails": 0,
+                "name": "Root Status: latency <= 2000ms (1ms)",
+                "path": "::01. Core Health Probes::Root Status: latency <= 2000ms (1ms)",
+                "id": "091d3bf144527cf24aa1272f993b7d3b"
+              },
+              {
+                "fails": 0,
+                "name": "Health Check: status is 2xx (200)",
+                "path": "::01. Core Health Probes::Health Check: status is 2xx (200)",
+                "id": "3b1837d89c3a7bfcea5be5916744f7ac",
+                "passes": 7
+              },
+              {
+                "fails": 0,
+                "name": "Health Check: latency <= 2000ms (4ms)",
+                "path": "::01. Core Health Probes::Health Check: latency <= 2000ms (4ms)",
+                "id": "5eb783d231aaf929a5635c1e2e4ad32b",
+                "passes": 2
+              },
+              {
+                "fails": 0,
+                "name": "Liveness Probe: status is 2xx (200)",
+                "path": "::01. Core Health Probes::Liveness Probe: status is 2xx (200)",
+                "id": "58b749bd93758270c1ab375f286f1ac3",
+                "passes": 7
+              },
+              {
+                "path": "::01. Core Health Probes::Liveness Probe: latency <= 2000ms (1ms)",
+                "id": "a4fa4e3c5016c83eb89f85202154b5e6",
+                "passes": 7,
+                "fails": 0,
+                "name": "Liveness Probe: latency <= 2000ms (1ms)"
+              },
+              {
+                "name": "Readiness Probe: status is 2xx (200)",
+                "path": "::01. Core Health Probes::Readiness Probe: status is 2xx (200)",
+                "id": "be6d29965fec39d82f0634c507b91dff",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "name": "Readiness Probe: latency <= 2000ms (3ms)",
+                "path": "::01. Core Health Probes::Readiness Probe: latency <= 2000ms (3ms)",
+                "id": "f91a348f61d4be64c242dd52f795eb1f",
+                "passes": 3,
+                "fails": 0
+              },
+              {
+                "name": "Root Status: latency <= 2000ms (2ms)",
+                "path": "::01. Core Health Probes::Root Status: latency <= 2000ms (2ms)",
+                "id": "c10a2c9442737b192809cfc4160ecbba",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "Health Check: latency <= 2000ms (3ms)",
+                "path": "::01. Core Health Probes::Health Check: latency <= 2000ms (3ms)",
+                "id": "874ea768f486acf17cfd05fb1acbb584",
+                "passes": 5,
+                "fails": 0
+              },
+              {
+                "id": "d0c0fb3b10f262b9b85fb6963f2b5231",
+                "passes": 3,
+                "fails": 0,
+                "name": "Readiness Probe: latency <= 2000ms (2ms)",
+                "path": "::01. Core Health Probes::Readiness Probe: latency <= 2000ms (2ms)"
+              },
+              {
+                "name": "Readiness Probe: latency <= 2000ms (4ms)",
+                "path": "::01. Core Health Probes::Readiness Probe: latency <= 2000ms (4ms)",
+                "id": "f30ef1f08719f864ee48df4409820714",
+                "passes": 1,
+                "fails": 0
+              }
+            ],
+          "name": "01. Core Health Probes"
+        },
+        {
+          "path": "::02. Auth Security Boundaries",
+          "id": "97bbefc31377f205372e8622626d305f",
+          "groups": [],
+          "checks": [
+              {
+                "path": "::02. Auth Security Boundaries::unauthenticated request is rejected (401 or 403)",
+                "id": "adf068a395c0c426edf10b73ff5fae2d",
+                "passes": 21,
+                "fails": 0,
+                "name": "unauthenticated request is rejected (401 or 403)"
+              },
+              {
+                "name": "Bootstrap Status: status is 2xx (200)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: status is 2xx (200)",
+                "id": "3f0264595e9cb64483d8d966db2836cf",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "fails": 0,
+                "name": "Bootstrap Status: latency <= 2000ms (16ms)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: latency <= 2000ms (16ms)",
+                "id": "c734dce114a327219e1d80455497060c",
+                "passes": 2
+              },
+              {
+                "passes": 2,
+                "fails": 0,
+                "name": "Bootstrap Status: latency <= 2000ms (18ms)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: latency <= 2000ms (18ms)",
+                "id": "71de0a4bf2ba94b30c188fdce92b5598"
+              },
+              {
+                "name": "Bootstrap Status: latency <= 2000ms (6ms)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: latency <= 2000ms (6ms)",
+                "id": "afa8c0a26c245e5f8963ff9f48bf7ff5",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "Bootstrap Status: latency <= 2000ms (20ms)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: latency <= 2000ms (20ms)",
+                "id": "049d4e9c97adddde3b74d3a2da358a5d",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "Bootstrap Status: latency <= 2000ms (12ms)",
+                "path": "::02. Auth Security Boundaries::Bootstrap Status: latency <= 2000ms (12ms)",
+                "id": "71a1e71edb0a698c82aca637cc914cbe"
+              }
+            ],
+          "name": "02. Auth Security Boundaries"
+        },
+        {
+          "name": "03. Core Read Endpoints",
+          "path": "::03. Core Read Endpoints",
+          "id": "c35ae086e1f7bb9008dc0833697a0b6c",
+          "groups": [],
+          "checks": [
+              {
+                "name": "GET /departments: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /departments: status is 2xx (200)",
+                "id": "73586e58163d7d4ef3ee321af29a5cb9",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "name": "GET /departments: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /departments: latency <= 2000ms (13ms)",
+                "id": "a6bd45dc3773eae55090d3b67a17a87c",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "path": "::03. Core Read Endpoints::response body is valid JSON",
+                "id": "a21714e084258a382302dab1be027039",
+                "passes": 70,
+                "fails": 0,
+                "name": "response body is valid JSON"
+              },
+              {
+                "fails": 0,
+                "name": "GET /patients: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /patients: status is 2xx (200)",
+                "id": "88e322a0b1acf66ea133099943c91356",
+                "passes": 7
+              },
+              {
+                "name": "GET /patients: latency <= 2000ms (20ms)",
+                "path": "::03. Core Read Endpoints::GET /patients: latency <= 2000ms (20ms)",
+                "id": "991c1136573689105899ccea9446866e",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "name": "GET /doctors: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /doctors: status is 2xx (200)",
+                "id": "b5d8a969fbff8e6f6013a704468a531d",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "id": "9f100fd5fd7330302e2e71edb0dfa262",
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /doctors: latency <= 2000ms (15ms)",
+                "path": "::03. Core Read Endpoints::GET /doctors: latency <= 2000ms (15ms)"
+              },
+              {
+                "name": "GET /appointments: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /appointments: status is 2xx (200)",
+                "id": "1f1f3707683161b764d454f1e6427ba2",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "name": "GET /appointments: latency <= 2000ms (20ms)",
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (20ms)",
+                "id": "25a2aaa51751f792091c207e9e2ed8ac",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /billing/invoices: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: status is 2xx (200)",
+                "id": "88feb1b900aa0a36c566c2d5182fb066",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (19ms)",
+                "id": "8280b5d97a324bf0c8543c6be81c325d",
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /billing/invoices: latency <= 2000ms (19ms)"
+              },
+              {
+                "name": "GET /pharmacy/medicines: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: status is 2xx (200)",
+                "id": "fcaae1ecd44a4ca7af324f2ae09ffa6c",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /pharmacy/medicines: latency <= 2000ms (17ms)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: latency <= 2000ms (17ms)",
+                "id": "cbf0a29be6d28edb3b200386e7899107"
+              },
+              {
+                "fails": 0,
+                "name": "GET /laboratory/tests: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: status is 2xx (200)",
+                "id": "a47d2f5fa7a421be722f20524e421f88",
+                "passes": 7
+              },
+              {
+                "name": "GET /laboratory/tests: latency <= 2000ms (22ms)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: latency <= 2000ms (22ms)",
+                "id": "fad3cb1abbe80b0ef4be205b228f0247",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /ambulances/stats: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: status is 2xx (200)",
+                "id": "d57030516819c9719c9f443f900819e7",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "name": "GET /ambulances/stats: latency <= 2000ms (18ms)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: latency <= 2000ms (18ms)",
+                "id": "abca22c062de7ffa9f662f0766f3f48a",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "passes": 7,
+                "fails": 0,
+                "name": "GET /blood-bank/stock: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: status is 2xx (200)",
+                "id": "c2b0247902c1380ca11f5355d8496b42"
+              },
+              {
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /blood-bank/stock: latency <= 2000ms (15ms)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: latency <= 2000ms (15ms)",
+                "id": "aa8a59965200511c01ac45986427bc43"
+              },
+              {
+                "name": "GET /dashboard/stats: status is 2xx (200)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: status is 2xx (200)",
+                "id": "5dd9bfbd41908be7612c742657ea30e2",
+                "passes": 7,
+                "fails": 0
+              },
+              {
+                "fails": 0,
+                "name": "GET /dashboard/stats: latency <= 2000ms (77ms)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: latency <= 2000ms (77ms)",
+                "id": "59f7e38c2655c4980cb168990e1b1af7",
+                "passes": 1
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /departments: latency <= 2000ms (11ms)",
+                "id": "b93e93d818e83bfd05ef33c22151cc44",
+                "passes": 3,
+                "fails": 0,
+                "name": "GET /departments: latency <= 2000ms (11ms)"
+              },
+              {
+                "fails": 0,
+                "name": "GET /patients: latency <= 2000ms (22ms)",
+                "path": "::03. Core Read Endpoints::GET /patients: latency <= 2000ms (22ms)",
+                "id": "3783e4916966c5e8a1b5100f0fb6b56e",
+                "passes": 1
+              },
+              {
+                "name": "GET /doctors: latency <= 2000ms (21ms)",
+                "path": "::03. Core Read Endpoints::GET /doctors: latency <= 2000ms (21ms)",
+                "id": "114e79bd9ee1a15df06681de3b388166",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /appointments: latency <= 2000ms (34ms)",
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (34ms)",
+                "id": "3e131f55444ee3ba8a75fcceec631faf"
+              },
+              {
+                "fails": 0,
+                "name": "GET /billing/invoices: latency <= 2000ms (31ms)",
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (31ms)",
+                "id": "10e0c203aa316f95f1275c9a0ea21343",
+                "passes": 1
+              },
+              {
+                "name": "GET /pharmacy/medicines: latency <= 2000ms (20ms)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: latency <= 2000ms (20ms)",
+                "id": "684ddd88aea133e636a1269a2ba83caa",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /laboratory/tests: latency <= 2000ms (19ms)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: latency <= 2000ms (19ms)",
+                "id": "2490202ba7329ab4134cf8339c2722df",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /ambulances/stats: latency <= 2000ms (14ms)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: latency <= 2000ms (14ms)",
+                "id": "331e791a5e963da709e9d6deb1966659",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "id": "60254b7b9f685a02e4b725cfa611b20b",
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /blood-bank/stock: latency <= 2000ms (16ms)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: latency <= 2000ms (16ms)"
+              },
+              {
+                "id": "57faee90b04964da921fac7cec613088",
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /dashboard/stats: latency <= 2000ms (28ms)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: latency <= 2000ms (28ms)"
+              },
+              {
+                "name": "GET /departments: latency <= 2000ms (12ms)",
+                "path": "::03. Core Read Endpoints::GET /departments: latency <= 2000ms (12ms)",
+                "id": "6e0f21325fb9f1182c6f84dadf9c9232",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "id": "10b154aba97ab986866d3c555f75951e",
+                "passes": 3,
+                "fails": 0,
+                "name": "GET /patients: latency <= 2000ms (18ms)",
+                "path": "::03. Core Read Endpoints::GET /patients: latency <= 2000ms (18ms)"
+              },
+              {
+                "name": "GET /doctors: latency <= 2000ms (12ms)",
+                "path": "::03. Core Read Endpoints::GET /doctors: latency <= 2000ms (12ms)",
+                "id": "6635b712e44c2eb489804935eb3374f5",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "id": "a07f8133638a02eae9f37c01d31afc61",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /appointments: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (13ms)"
+              },
+              {
+                "name": "GET /pharmacy/medicines: latency <= 2000ms (16ms)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: latency <= 2000ms (16ms)",
+                "id": "416d811d9b857efd8c28997beddde49f",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /laboratory/tests: latency <= 2000ms (16ms)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: latency <= 2000ms (16ms)",
+                "id": "e86a1e01daede6fe43425c0178e40166"
+              },
+              {
+                "name": "GET /ambulances/stats: latency <= 2000ms (11ms)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: latency <= 2000ms (11ms)",
+                "id": "a42e819259373340ad6bf68e33e62744",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /blood-bank/stock: latency <= 2000ms (17ms)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: latency <= 2000ms (17ms)",
+                "id": "b55323ecff16f5b427bbab4378f2be64",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /dashboard/stats: latency <= 2000ms (27ms)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: latency <= 2000ms (27ms)",
+                "id": "dd0a985d2763a8735e8cb7d838112242"
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (21ms)",
+                "id": "6fc311bd29e3b620803811869ced2d4e",
+                "passes": 2,
+                "fails": 0,
+                "name": "GET /appointments: latency <= 2000ms (21ms)"
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (24ms)",
+                "id": "a567db86a44cc90b561964e813cf68db",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /billing/invoices: latency <= 2000ms (24ms)"
+              },
+              {
+                "id": "32c0cc907786ca2935f5592f05e21348",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /pharmacy/medicines: latency <= 2000ms (15ms)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: latency <= 2000ms (15ms)"
+              },
+              {
+                "id": "1a5470c4aea7a823fdd9fbc0fd53920d",
+                "passes": 3,
+                "fails": 0,
+                "name": "GET /laboratory/tests: latency <= 2000ms (17ms)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: latency <= 2000ms (17ms)"
+              },
+              {
+                "name": "GET /ambulances/stats: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: latency <= 2000ms (13ms)",
+                "id": "ab71d68f93374f3f5973dcf0070ff48a",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "name": "GET /dashboard/stats: latency <= 2000ms (29ms)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: latency <= 2000ms (29ms)",
+                "id": "0de46063f89f3b8b8ec387abbc36df5e",
+                "passes": 2,
+                "fails": 0
+              },
+              {
+                "fails": 0,
+                "name": "GET /doctors: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /doctors: latency <= 2000ms (13ms)",
+                "id": "b588124168957ab7805f88601701b568",
+                "passes": 1
+              },
+              {
+                "name": "GET /billing/invoices: latency <= 2000ms (16ms)",
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (16ms)",
+                "id": "7e78c48ce15e5b91e5a69f6dc5d713af",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "id": "7c50af54729a7c06a26ee044dd04f26c",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /laboratory/tests: latency <= 2000ms (18ms)",
+                "path": "::03. Core Read Endpoints::GET /laboratory/tests: latency <= 2000ms (18ms)"
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /blood-bank/stock: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: latency <= 2000ms (13ms)",
+                "id": "8444b6a24e549a2bf5f1a9df5b89764b"
+              },
+              {
+                "name": "GET /dashboard/stats: latency <= 2000ms (32ms)",
+                "path": "::03. Core Read Endpoints::GET /dashboard/stats: latency <= 2000ms (32ms)",
+                "id": "f4c4bf24157f89065767ab4d49ff2bc0",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "name": "GET /appointments: latency <= 2000ms (22ms)",
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (22ms)",
+                "id": "9cc0d559c410f6da43fc37df004b7365",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /billing/invoices: latency <= 2000ms (17ms)",
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (17ms)",
+                "id": "391bb2c82f2909f0fc400b2d53396891"
+              },
+              {
+                "name": "GET /ambulances/stats: latency <= 2000ms (15ms)",
+                "path": "::03. Core Read Endpoints::GET /ambulances/stats: latency <= 2000ms (15ms)",
+                "id": "c97c4d2d19d4043e364c38fe945bb6e5",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "id": "e50a6b26a84dd0d49b602d55cad2eef8",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /blood-bank/stock: latency <= 2000ms (14ms)",
+                "path": "::03. Core Read Endpoints::GET /blood-bank/stock: latency <= 2000ms (14ms)"
+              },
+              {
+                "name": "GET /departments: latency <= 2000ms (14ms)",
+                "path": "::03. Core Read Endpoints::GET /departments: latency <= 2000ms (14ms)",
+                "id": "4a32b4661c4f64e7b6f445b517e4f91c",
+                "passes": 1,
+                "fails": 0
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /patients: latency <= 2000ms (14ms)",
+                "id": "b0bc5ad9b4a126e80c95a402b2dda98a",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /patients: latency <= 2000ms (14ms)"
+              },
+              {
+                "path": "::03. Core Read Endpoints::GET /doctors: latency <= 2000ms (17ms)",
+                "id": "9fd5ead81b6b30833ab92a66c0c0267c",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /doctors: latency <= 2000ms (17ms)"
+              },
+              {
+                "fails": 0,
+                "name": "GET /appointments: latency <= 2000ms (19ms)",
+                "path": "::03. Core Read Endpoints::GET /appointments: latency <= 2000ms (19ms)",
+                "id": "ce8170122e4033774b2c5ca1c3340b8f",
+                "passes": 1
+              },
+              {
+                "fails": 0,
+                "name": "GET /billing/invoices: latency <= 2000ms (13ms)",
+                "path": "::03. Core Read Endpoints::GET /billing/invoices: latency <= 2000ms (13ms)",
+                "id": "6da125e5666fb20947267a1cbfa8ab41",
+                "passes": 1
+              },
+              {
+                "id": "94c361b26c5f7a4fd2857c358c3acd2e",
+                "passes": 1,
+                "fails": 0,
+                "name": "GET /pharmacy/medicines: latency <= 2000ms (18ms)",
+                "path": "::03. Core Read Endpoints::GET /pharmacy/medicines: latency <= 2000ms (18ms)"
+              }
+            ]
+        }
+      ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  }
+}

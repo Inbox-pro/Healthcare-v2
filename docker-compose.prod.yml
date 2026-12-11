@@ -1,0 +1,165 @@
+services:
+
+  # Ingress / Gateway: Unprivileged Nginx Reverse Proxy
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hms_frontend
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - hms_network
+
+  # Database Migration & RLS Policy Sync (runs as owner POSTGRES_USER before backend starts)
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hms_migrate
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:?POSTGRES_USER environment variable is required}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}@postgres:5432/${POSTGRES_DB:?POSTGRES_DB environment variable is required}
+    command: >
+      sh -c "npx prisma migrate deploy && npx prisma db execute --file prisma/rls_policies.sql --schema prisma/schema.prisma"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - hms_network
+
+  # Core API: NestJS Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hms_backend
+    restart: unless-stopped
+    expose:
+      - '5000'
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL environment variable is required}
+      # Public origin of the frontend (e.g. https://hms.example.org): used for CORS and
+      # in links sent by email, so there is deliberately no localhost default.
+      FRONTEND_URL: ${FRONTEND_URL:?FRONTEND_URL environment variable is required (public https origin of the frontend)}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN environment variable is required (allowed browser origin, normally the same as FRONTEND_URL)}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET environment variable is required}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET environment variable is required}
+      BOOTSTRAP_TOKEN: ${BOOTSTRAP_TOKEN:?BOOTSTRAP_TOKEN environment variable is required}
+      # Optional settings from the root .env. Only variables listed here reach the container,
+      # so without these lines the values in .env were silently ignored in production.
+      # Empty means unset: default token lifetimes, server time zone, no outbound email,
+      # documents only under /uploads/documents/.
+      JWT_ACCESS_EXPIRES: ${JWT_ACCESS_EXPIRES:-15m}
+      JWT_REFRESH_EXPIRES: ${JWT_REFRESH_EXPIRES:-7d}
+      APP_TIMEZONE: ${APP_TIMEZONE:-}
+      DOCUMENT_STORAGE_HOSTS: ${DOCUMENT_STORAGE_HOSTS:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - backend_uploads:/usr/src/app/uploads/documents
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - hms_network
+
+  # Relational Database: PostgreSQL 18
+  postgres:
+    image: postgres:18-alpine
+    container_name: hms_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER environment variable is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB environment variable is required}
+      # Least-privilege runtime role created by docker/postgres-init on first boot.
+      # The backend's DATABASE_URL should connect as this role, not POSTGRES_USER.
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-hms_app}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD environment variable is required}
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql
+      # Runs only when postgres_prod_data is empty; for an existing database apply
+      # backend/prisma/setup_roles.sql manually.
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $${POSTGRES_DB:-inbox_health_hms}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hms_network
+
+  # Automated Daily Backup Sidecar
+  backup_cron:
+    image: postgres:18-alpine
+    container_name: hms_backup_cron
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER environment variable is required}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB environment variable is required}
+      # Dumps older than this many days are deleted after each successful backup.
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+    volumes:
+      - backup_prod_vault:/backups
+      - backend_uploads:/usr/src/app/uploads/documents
+    command: >
+      sh -c "
+        umask 077;
+        case \"$$BACKUP_RETENTION_DAYS\" in
+          ''|*[!0-9]*|0) echo \"[HMS Backup] ERROR: BACKUP_RETENTION_DAYS must be a positive whole number of days, got '$${BACKUP_RETENTION_DAYS}'.\" >&2; exit 1;;
+        esac;
+        while true; do
+          BACKUP_DATE=$$(date +%Y%m%d_%H%M%S);
+          TARGET_FILE=\"/backups/hms_$${BACKUP_DATE}.dump\";
+          TMP_FILE=\"/backups/.tmp_hms_$${BACKUP_DATE}.dump\";
+          echo \"[HMS Backup] Initiating scheduled database snapshot at $$(date -u +'%Y-%m-%d %H:%M:%SZ')...\";
+          if pg_dump -h \"$$POSTGRES_HOST\" -p \"$$POSTGRES_PORT\" -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -Fc -f \"$$TMP_FILE\"; then
+            mv \"$$TMP_FILE\" \"$$TARGET_FILE\";
+            chmod 600 \"$$TARGET_FILE\";
+            FILE_SIZE=$$(wc -c < \"$$TARGET_FILE\" 2>/dev/null || echo 'unknown');
+            echo \"[HMS Backup] Database snapshot succeeded: $${TARGET_FILE} ($${FILE_SIZE} bytes)\";
+            # Prune only after a successful dump, so a run of failures never deletes the last good backups.
+            PRUNED=$$(find /backups -maxdepth 1 -type f -name 'hms_*.dump' -mtime +$${BACKUP_RETENTION_DAYS} -print -delete | wc -l);
+            find /backups -maxdepth 1 -type f -name '.tmp_hms_*.dump' -mmin +1440 -delete;
+            echo \"[HMS Backup] Retention: removed $${PRUNED} snapshot(s) older than $${BACKUP_RETENTION_DAYS} days.\";
+          else
+            STATUS=$$?;
+            rm -f \"$$TMP_FILE\";
+            echo \"[HMS Backup] ERROR: pg_dump failed with exit status $${STATUS}. Backup aborted.\" >&2;
+          fi;
+          echo \"[HMS Backup] Sleeping 86400 seconds until next scheduled run...\";
+          sleep 86400;
+        done
+      "
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - hms_network
+
+networks:
+  hms_network:
+    driver: bridge
+
+volumes:
+  postgres_prod_data:
+  backup_prod_vault:
+  backend_uploads:
+

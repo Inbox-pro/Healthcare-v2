@@ -1,0 +1,535 @@
+﻿diff --git a/frontend/src/components/modules/DepartmentsModule.tsx b/frontend/src/components/modules/DepartmentsModule.tsx
+index 01f9499..b6683b4 100644
+--- a/frontend/src/components/modules/DepartmentsModule.tsx
++++ b/frontend/src/components/modules/DepartmentsModule.tsx
+@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next';
+ import { useHMS } from '../../context/HMSContext';
+ import { useAuth } from '../../context/AuthContext';
+ import { useToast } from '../../context/ToastContext';
+-import { Department } from '../../types/hms';
++import { Department, Doctor } from '../../types/hms';
+ import { AddDepartmentModal } from './AddDepartmentModal';
++import { DepartmentCard } from './DepartmentCard';
++import { ProfileAvatar } from '../common/ProfileAvatar';
++import { ConfirmDialog } from '../common/ConfirmDialog';
+ import { EmptyState } from '../common/EmptyState';
+ import {
+   Building,
+@@ -14,19 +17,16 @@ import {
+   Edit2,
+   CheckCircle2,
+   XCircle,
++  Trash2,
+   Users,
+   BedDouble,
+   Phone,
+   MapPin,
+-  FileText,
+   AlertTriangle,
+   LayoutGrid,
+   List,
+-  Hash,
+-  UserCheck,
+   X,
+   Loader2,
+-  ShieldAlert,
+ } from 'lucide-react';
+ 
+ export const DepartmentsModule: React.FC = () => {
+@@ -40,7 +40,7 @@ export const DepartmentsModule: React.FC = () => {
+     updateDepartment,
+     deleteDepartment,
+   } = useHMS();
+-  const { role, currentUser } = useAuth();
++  const { role } = useAuth();
+   const { showToast } = useToast();
+ 
+   const canManage = role === 'super_admin' || role === 'hospital_admin';
+@@ -54,6 +54,12 @@ export const DepartmentsModule: React.FC = () => {
+   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+   const [editingDept, setEditingDept] = useState<Department | null>(null);
+   const [isSubmittingEdit, setIsSubmittingEdit] = useState(false);
++  const [deletingDept, setDeletingDept] = useState<Department | null>(null);
++  const [viewingDoctorsDept, setViewingDoctorsDept] = useState<{
++    dept: Department;
++    doctors: Doctor[];
++  } | null>(null);
++
+   const [editForm, setEditForm] = useState({
+     name: '',
+     code: '',
+@@ -65,20 +71,75 @@ export const DepartmentsModule: React.FC = () => {
+     isActive: true,
+   });
+ 
+-  // Calculate doctor counts per department dynamically from active doctors
+-  const doctorCountMap = useMemo(() => {
+-    const map = new Map<string, number>();
++  // Map assigned doctors array per department
++  const departmentDoctorsMap = useMemo(() => {
++    const map = new Map<string, Doctor[]>();
+     for (const doc of doctors) {
+-      if (doc.department) {
+-        map.set(doc.department, (map.get(doc.department) || 0) + 1);
+-      }
+       if (doc.departmentId) {
+-        map.set(doc.departmentId, (map.get(doc.departmentId) || 0) + 1);
++        const arr = map.get(doc.departmentId) || [];
++        if (!arr.some((d) => d.id === doc.id || d._id === doc._id)) {
++          arr.push(doc);
++        }
++        map.set(doc.departmentId, arr);
++      }
++      if (doc.department) {
++        const key = doc.department.toLowerCase().trim();
++        const arr = map.get(key) || [];
++        if (!arr.some((d) => d.id === doc.id || d._id === doc._id)) {
++          arr.push(doc);
++        }
++        map.set(key, arr);
+       }
+     }
+     return map;
+   }, [doctors]);
+ 
++  // Helper to get assigned doctors for any department
++  const getDoctorsForDept = (dept: Department): Doctor[] => {
++    const deptId = dept.id || (dept as any)._id;
++    if (deptId && departmentDoctorsMap.has(deptId)) {
++      const byId = departmentDoctorsMap.get(deptId);
++      if (byId && byId.length > 0) return byId;
++    }
++
++    const normName = dept.name.toLowerCase().trim();
++    if (departmentDoctorsMap.has(normName)) {
++      const byName = departmentDoctorsMap.get(normName);
++      if (byName && byName.length > 0) return byName;
++    }
++
++    if (dept.code) {
++      const normCode = dept.code.toLowerCase().trim();
++      if (departmentDoctorsMap.has(normCode)) {
++        const byCode = departmentDoctorsMap.get(normCode);
++        if (byCode && byCode.length > 0) return byCode;
++      }
++    }
++
++    // Prefix/partial match
++    for (const [key, docsList] of departmentDoctorsMap.entries()) {
++      if (normName.startsWith(key) || key.startsWith(normName)) {
++        return docsList;
++      }
++    }
++
++    return [];
++  };
++
++  // Helper to find department head doctor record
++  const getHeadDoctor = (dept: Department): Doctor | null => {
++    if (dept.headDoctorId) {
++      const found = doctors.find((d) => d.id === dept.headDoctorId || d._id === dept.headDoctorId);
++      if (found) return found;
++    }
++    if (dept.headOfDepartment) {
++      const normHead = dept.headOfDepartment.toLowerCase().trim();
++      const found = doctors.find((d) => d.name && d.name.toLowerCase().trim() === normHead);
++      if (found) return found;
++    }
++    return null;
++  };
++
+   // Filtered department list
+   const filteredDepartments = useMemo(() => {
+     return departments.filter((d) => {
+@@ -210,6 +271,45 @@ export const DepartmentsModule: React.FC = () => {
+     }
+   };
+ 
++  const handlePromptDelete = (dept: Department) => {
++    if (!canManage) {
++      showToast({
++        type: 'error',
++        title: t('Permission Denied'),
++        message: t('Only Hospital Administrators can delete clinical departments.'),
++      });
++      return;
++    }
++    setDeletingDept(dept);
++  };
++
++  const handleConfirmDelete = async () => {
++    if (!deletingDept) return;
++    const deptId = deletingDept.id || (deletingDept as any)._id;
++    try {
++      if (deleteDepartment) {
++        await deleteDepartment(deptId);
++      } else {
++        const { departmentsApi } = await import('../../services/departmentsApi');
++        await departmentsApi.deleteDepartment(deptId);
++        await refreshDepartments();
++      }
++
++      showToast({
++        type: 'success',
++        title: t('Department Deleted'),
++        message: `${deletingDept.name} ${t('department has been permanently deleted.')}`,
++      });
++      setDeletingDept(null);
++    } catch (err: any) {
++      showToast({
++        type: 'error',
++        title: t('Delete Failed'),
++        message: err?.response?.data?.message || err?.message || t('Failed to delete department.'),
++      });
++    }
++  };
++
+   return (
+     <div className="space-y-6 animate-in fade-in duration-200">
+       {/* Top Header */}
+@@ -395,113 +495,24 @@ export const DepartmentsModule: React.FC = () => {
+           onAction={canManage ? () => setIsAddModalOpen(true) : undefined}
+         />
+       ) : viewMode === 'grid' ? (
+-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
++        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+           {filteredDepartments.map((dept) => {
+             const deptId = dept.id || (dept as any)._id;
+-            const assignedDocs = doctorCountMap.get(dept.name) || doctorCountMap.get(deptId) || dept.doctorsCount || 0;
+-            const isActive = dept.isActive !== false;
++            const assignedDocs = getDoctorsForDept(dept);
++            const headDoc = getHeadDoctor(dept);
+ 
+             return (
+-              <div
++              <DepartmentCard
+                 key={deptId}
+-                className="bg-white dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between"
+-              >
+-                <div>
+-                  <div className="flex items-start justify-between gap-2 mb-3">
+-                    <div className="flex items-center gap-2.5">
+-                      <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm">
+-                        {dept.code || dept.name.slice(0, 3).toUpperCase()}
+-                      </div>
+-                      <div>
+-                        <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug">
+-                          {dept.name}
+-                        </h3>
+-                        {dept.code && (
+-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase font-semibold">
+-                            {dept.code}
+-                          </span>
+-                        )}
+-                      </div>
+-                    </div>
+-
+-                    <span
+-                      className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+-                        isActive
+-                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300 dark:border-slate-700'
+-                      }`}
+-                    >
+-                      <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+-                      {isActive ? t('Active') : t('Inactive')}
+-                    </span>
+-                  </div>
+-
+-                  {dept.description && (
+-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3">
+-                      {dept.description}
+-                    </p>
+-                  )}
+-
+-                  <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+-                    {dept.headOfDepartment && (
+-                      <div className="flex items-center gap-2">
+-                        <UserCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+-                        <span className="truncate font-medium">{dept.headOfDepartment}</span>
+-                      </div>
+-                    )}
+-                    {dept.location && (
+-                      <div className="flex items-center gap-2">
+-                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+-                        <span className="truncate">{dept.location}</span>
+-                      </div>
+-                    )}
+-                    {dept.phone && (
+-                      <div className="flex items-center gap-2">
+-                        <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+-                        <span className="truncate">{dept.phone}</span>
+-                      </div>
+-                    )}
+-                  </div>
+-                </div>
+-
+-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+-                  <div className="flex items-center gap-3 text-xs text-slate-500">
+-                    <span className="flex items-center gap-1">
+-                      <BedDouble className="w-3.5 h-3.5 text-sky-500" />
+-                      <strong>{dept.totalBeds || 0}</strong> {t('Beds')}
+-                    </span>
+-                    <span className="flex items-center gap-1">
+-                      <Users className="w-3.5 h-3.5 text-amber-500" />
+-                      <strong>{assignedDocs}</strong> {t('Doctors')}
+-                    </span>
+-                  </div>
+-
+-                  {canManage && (
+-                    <div className="flex items-center gap-1">
+-                      <button
+-                        type="button"
+-                        onClick={() => handleOpenEdit(dept)}
+-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+-                        title={t('Edit department')}
+-                      >
+-                        <Edit2 className="w-3.5 h-3.5" />
+-                      </button>
+-                      <button
+-                        type="button"
+-                        onClick={() => handleToggleActive(dept)}
+-                        className={`p-1.5 rounded-lg cursor-pointer ${
+-                          isActive
+-                            ? 'text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30'
+-                            : 'text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
+-                        }`}
+-                        title={isActive ? t('Deactivate department') : t('Activate department')}
+-                      >
+-                        {isActive ? <XCircle className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+-                      </button>
+-                    </div>
+-                  )}
+-                </div>
+-              </div>
++                department={dept}
++                assignedDoctors={assignedDocs}
++                headDoctor={headDoc}
++                canManage={canManage}
++                onEdit={handleOpenEdit}
++                onToggleActive={handleToggleActive}
++                onDelete={handlePromptDelete}
++                onViewDoctors={(d, docsList) => setViewingDoctorsDept({ dept: d, doctors: docsList })}
++              />
+             );
+           })}
+         </div>
+@@ -517,7 +528,7 @@ export const DepartmentsModule: React.FC = () => {
+                   <th className="py-3 px-4">{t('Location')}</th>
+                   <th className="py-3 px-4">{t('Contact Phone')}</th>
+                   <th className="py-3 px-4 text-center">{t('Beds')}</th>
+-                  <th className="py-3 px-4 text-center">{t('Doctors')}</th>
++                  <th className="py-3 px-4 text-center">{t('Faculty Doctors')}</th>
+                   <th className="py-3 px-4">{t('Status')}</th>
+                   {canManage && <th className="py-3 px-4 text-right">{t('Actions')}</th>}
+                 </tr>
+@@ -525,19 +536,36 @@ export const DepartmentsModule: React.FC = () => {
+               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                 {filteredDepartments.map((dept) => {
+                   const deptId = dept.id || (dept as any)._id;
+-                  const assignedDocs = doctorCountMap.get(dept.name) || doctorCountMap.get(deptId) || dept.doctorsCount || 0;
++                  const deptDocs = getDoctorsForDept(dept);
++                  const headDoc = getHeadDoctor(dept);
+                   const isActive = dept.isActive !== false;
+ 
+                   return (
+                     <tr key={deptId} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
+                       <td className="py-3 px-4 font-mono font-bold text-slate-500">
+-                        {dept.code || 'ΓÇö'}
++                        {dept.code ? (
++                          <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/60 font-semibold">
++                            {dept.code}
++                          </span>
++                        ) : (
++                          'ΓÇö'
++                        )}
+                       </td>
+                       <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                         {dept.name}
+                       </td>
+                       <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
+-                        {dept.headOfDepartment || 'ΓÇö'}
++                        <div className="flex items-center gap-2">
++                          <ProfileAvatar
++                            name={dept.headOfDepartment || headDoc?.name}
++                            imageUrl={headDoc?.avatar || (headDoc as any)?.avatarUrl || (headDoc as any)?.profileImage}
++                            size="xs"
++                            alt={dept.headOfDepartment || 'HOD'}
++                          />
++                          <span className="font-medium truncate max-w-[160px]">
++                            {dept.headOfDepartment || headDoc?.name || 'ΓÇö'}
++                          </span>
++                        </div>
+                       </td>
+                       <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
+                         {dept.location || 'ΓÇö'}
+@@ -549,7 +577,31 @@ export const DepartmentsModule: React.FC = () => {
+                         {dept.totalBeds || 0}
+                       </td>
+                       <td className="py-3 px-4 text-center font-bold text-amber-600">
+-                        {assignedDocs}
++                        <div className="inline-flex items-center gap-1.5 justify-center">
++                          <span>{deptDocs.length || dept.doctorsCount || 0}</span>
++                          {deptDocs.length > 0 && (
++                            <div
++                              className="flex items-center -space-x-1.5 cursor-pointer"
++                              onClick={() => setViewingDoctorsDept({ dept, doctors: deptDocs })}
++                              title={t('View assigned faculty')}
++                            >
++                              {deptDocs.slice(0, 2).map((doc) => (
++                                <ProfileAvatar
++                                  key={doc.id || (doc as any)._id || doc.name}
++                                  name={doc.name}
++                                  imageUrl={doc.avatar || (doc as any).avatarUrl || (doc as any).profileImage}
++                                  size={20}
++                                  className="ring-1 ring-white dark:ring-slate-800"
++                                />
++                              ))}
++                              {deptDocs.length > 2 && (
++                                <span className="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-[8px] font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center ring-1 ring-white dark:ring-slate-800">
++                                  +{deptDocs.length - 2}
++                                </span>
++                              )}
++                            </div>
++                          )}
++                        </div>
+                       </td>
+                       <td className="py-3 px-4">
+                         <span
+@@ -579,13 +631,21 @@ export const DepartmentsModule: React.FC = () => {
+                               onClick={() => handleToggleActive(dept)}
+                               className={`p-1 rounded cursor-pointer ${
+                                 isActive
+-                                  ? 'text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30'
++                                  ? 'text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30'
+                                   : 'text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
+                               }`}
+                               title={isActive ? t('Deactivate') : t('Activate')}
+                             >
+                               {isActive ? <XCircle className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+                             </button>
++                            <button
++                              type="button"
++                              onClick={() => handlePromptDelete(dept)}
++                              className="p-1 rounded text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-rose-700 cursor-pointer"
++                              title={t('Delete department')}
++                            >
++                              <Trash2 className="w-3.5 h-3.5" />
++                            </button>
+                           </div>
+                         </td>
+                       )}
+@@ -598,6 +658,89 @@ export const DepartmentsModule: React.FC = () => {
+         </div>
+       )}
+ 
++      {/* View Faculty Doctors Modal */}
++      {viewingDoctorsDept && (
++        <div
++          data-testid="faculty-doctors-modal"
++          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
++        >
++          <div className="bg-white dark:bg-slate-850 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
++            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900/50">
++              <div className="flex items-center gap-2.5">
++                <div className="p-2 rounded-xl bg-amber-500 text-white shadow-xs">
++                  <Users className="w-5 h-5" />
++                </div>
++                <div>
++                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
++                    {t('Faculty Doctors')} ΓÇö {viewingDoctorsDept.dept.name}
++                  </h2>
++                  <p className="text-xs text-slate-500 dark:text-slate-400">
++                    {viewingDoctorsDept.doctors.length} {t('assigned practitioners and specialists')}
++                  </p>
++                </div>
++              </div>
++              <button
++                type="button"
++                onClick={() => setViewingDoctorsDept(null)}
++                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 cursor-pointer"
++              >
++                <X className="w-5 h-5" />
++              </button>
++            </div>
++
++            <div className="p-5 space-y-3 overflow-y-auto flex-1">
++              {viewingDoctorsDept.doctors.length > 0 ? (
++                viewingDoctorsDept.doctors.map((doc) => (
++                  <div
++                    key={doc.id || doc._id}
++                    className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 flex items-center gap-3.5"
++                  >
++                    <ProfileAvatar
++                      name={doc.name}
++                      imageUrl={doc.avatar || (doc as any).avatarUrl || (doc as any).profileImage}
++                      size="md"
++                    />
++                    <div className="min-w-0 flex-1">
++                      <div className="flex items-center justify-between gap-2">
++                        <h4 className="font-bold text-slate-900 dark:text-white text-xs truncate">
++                          {doc.name}
++                        </h4>
++                        {doc.rating ? (
++                          <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
++                            Γÿà {doc.rating.toFixed(1)}
++                          </span>
++                        ) : null}
++                      </div>
++                      <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium truncate">
++                        {doc.specialization || doc.qualification || t('Practitioner')}
++                      </p>
++                      <div className="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
++                        {doc.opdTimings && <span>{doc.opdTimings}</span>}
++                        {doc.roomNumber && <span>ΓÇó {t('Room')} {doc.roomNumber}</span>}
++                      </div>
++                    </div>
++                  </div>
++                ))
++              ) : (
++                <div className="text-center py-8 text-xs text-slate-400">
++                  {t('No faculty doctors currently assigned to this department.')}
++                </div>
++              )}
++            </div>
++
++            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-end bg-slate-50/50 dark:bg-slate-900/30">
++              <button
++                type="button"
++                onClick={() => setViewingDoctorsDept(null)}
++                className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
++              >
++                {t('Close')}
++              </button>
++            </div>
++          </div>
++        </div>
++      )}
++
+       {/* Edit Department Modal */}
+       {editingDept && (
+         <div
+@@ -761,6 +904,18 @@ export const DepartmentsModule: React.FC = () => {
+         </div>
+       )}
+ 
++      {/* Delete Department Confirmation Dialog */}
++      <ConfirmDialog
++        isOpen={Boolean(deletingDept)}
++        title={t('Delete Clinical Department')}
++        message={`${t('Are you sure you want to permanently delete')} "${deletingDept?.name}"? ${t('This action will remove all division settings and allocated bed quotas.')}`}
++        confirmText={t('Delete Department')}
++        cancelText={t('Cancel')}
++        variant="danger"
++        onConfirm={handleConfirmDelete}
++        onCancel={() => setDeletingDept(null)}
++      />
++
+       {/* Add Department Modal */}
+       <AddDepartmentModal
+         isOpen={isAddModalOpen}
+@@ -770,4 +925,3 @@ export const DepartmentsModule: React.FC = () => {
+     </div>
+   );
+ };
+-

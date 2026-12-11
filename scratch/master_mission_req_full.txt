@@ -1,0 +1,370 @@
+<USER_REQUEST>
+# MASTER MISSION — FULL HMS PROJECT AUDIT, SMART REFACTORING, SECURITY, PERFORMANCE & PRODUCTION READINESS
+
+You are acting as a principal software architect, senior full-stack engineer, application security specialist, PostgreSQL/Prisma specialist, React performance engineer, QA automation engineer, and DevOps reviewer.
+
+Your mission is to deeply inspect, repair, optimize, and professionally organize the EXISTING Healthcare Management System project.
+
+Do not build a separate replacement application. Improve the current project while preserving its working functionality, business rules, existing data, user experience, and established architecture wherever appropriate.
+
+## PROJECT SCOPE
+
+Audit the entire repository, including:
+- React, TypeScript, Vite, UI components, state management, routing, forms, and frontend API integration.
+- NestJS, TypeScript, controllers, services, modules, DTOs, guards, interceptors, exception handling, and backend business logic.
+- PostgreSQL, Prisma schema, migrations, indexes, constraints, transactions, seeds, and tenant isolation.
+- MongoDB/Mongoose integrations, legacy compatibility, and PostgreSQL–MongoDB consistency.
+- Authentication, authorization, RBAC, RLS, patient privacy, sessions, notifications, and audit logging.
+- File uploads, document handling, billing, pharmacy, laboratory, appointments, emergency, ambulance, IPD, insurance, and other existing modules.
+- Docker, Compose files, environment validation, dependency versions, builds, tests, and deployment configuration.
+- Existing Markdown documentation, reports, scratch scripts, test fixtures, and generated artifacts.
+
+## PHASE 0 — REPOSITORY DISCOVERY & BASELINE
+
+Before modifying anything:
+
+1. Inspect the repository tree, package manifests, lockfiles, TypeScript configurations, environment templates, Prisma schema, migration history, and existing reports.
+2. Inspect Git status, current branch, HEAD, and unrelated working-tree changes.
+3. Read existing architecture, security, database, RLS, and cleanup-audit documentation.
+4. Map frontend pages to routes, API endpoints, backend controllers/services, database models, and persisted entities.
+5. Identify the actual frontend and backend entry points and the current application startup process.
+6. Run existing safe baseline builds, type checks, linting, tests, and dependency audits where available.
+7. Record failures before attempting fixes.
+8. Create a baseline report at `docs/audit/00-project-baseline.md`.
+
+Do not assume previous audit reports are correct. Verify every important claim against the actual source code.
+
+## NON-NEGOTIABLE SAFETY RULES
+
+- Preserve all unrelated user changes and existing functionality.
+- Never expose secrets, database passwords, JWT tokens, password hashes, patient records, or connection strings.
+- Never run `prisma migrate reset`, `prisma db push`, destructive SQL, `DROP DATABASE`, or `TRUNCATE`.
+- Never alter the production database, production roles, production credentials, or production RLS configuration without separate explicit approval.
+- Never rewrite Git history, force-push, or delete Git objects without separate explicit approval.
+- Never delete existing migrations, backups, `.env` files, lockfiles, test fixtures, documentation, or audit evidence merely because they appear unused.
+- Never weaken authentication, authorization, validation, tests, or security policies to make a build pass.
+- Never replace real database operations with mock/localStorage behavior simply to make the UI appear functional.
+- Never claim that code, tests, builds, persistence, or security have been verified unless the corresponding checks actually ran.
+- If a destructive or high-risk action is required, stop that action, explain the risk, and request approval. Continue safe independent work.
+
+## PHASE 1 — FULL FUNCTIONAL CODE AUDIT
+
+Inspect every frontend and backend module.
+
+Find and fix confirmed:
+- Broken imports, missing exports, incorrect module registrations, and circular dependencies.
+- Incomplete functions, TODO implementations, placeholder responses, hardcoded demo data in real workflows, and fake success messages.
+- Incorrect API URLs, HTTP methods, DTO contracts, response types, and error handling.
+- Forms that fail to submit, buttons that do nothing, broken modals, incorrect routing, missing loading states, and nonfunctional filters.
+- Inconsistent status values, invalid state transitions, stale frontend state, race conditions, and duplicate requests.
+- Broken pagination, sorting, search, filtering, and dashboard calculations.
+- Unhandled asynchronous errors, incorrect exception mapping, and silent data-loss scenarios.
+- Date/time, currency, numeric precision, timezone, and identifier inconsistencies.
+- Incomplete CRUD workflows and incorrect delete/archive behavior.
+
+For every discovered issue:
+1. Identify the root cause.
+2. Explain the expected behavior.
+3. Fix the actual implementation.
+4. Add a regression test.
+5. Verify the related workflow end to end where possible.
+
+Do not rewrite working modules merely to make them look more modern.
+
+## PHASE 2 — FRONTEND: DYNAMIC, RESPONSIVE & FAST
+
+Improve the existing React application using its established stack.
+
+Requirements:
+- Remove duplicated business logic and excessive prop drilling where a clear improvement is justified.
+- Use reusable, typed components and shared utilities.
+- Keep forms controlled and correctly validated.
+- Use appropriate state management and prevent stale or inconsistent data.
+- Add consistent loading, empty, success, error, retry, and disabled states.
+- Prevent duplicate submissions and handle API failures visibly.
+- Ensure tables, filters, pagination, search, and dashboards use actual backend data.
+- Remove hardcoded dates, totals, and status values when they should be calculated dynamically.
+- Improve responsive behavior, accessibility, keyboard navigation, semantic HTML, and error messages.
+- Add code splitting and lazy loading for heavy routes where beneficial.
+- Reduce unnecessary re-renders and expensive repeated calculations.
+- Avoid introducing additional libraries unless a real need is demonstrated.
+- Preserve the current visual identity, logo, routes, and user-facing workflows unless a defect requires a change.
+
+Every visible action must either perform its intended operation or clearly indicate why it is unavailable.
+
+## PHASE 3 — BACKEND: SMART, TYPED & MAINTAINABLE
+
+Improve NestJS architecture without unnecessary rewrites.
+
+Requirements:
+- Keep controllers thin and move business logic into appropriate services.
+- Use strict DTO validation and reject unexpected or malformed inputs.
+- Use consistent response contracts and centralized exception handling.
+- Apply correct guards and authorization checks to every protected endpoint.
+- Prevent duplicate business logic across modules.
+- Add typed repository/service boundaries where useful.
+- Use explicit transactions for operations that must succeed or fail together.
+- Use idempotency or safe duplicate-request handling where appropriate.
+- Ensure background tasks, scheduled jobs, and event handlers handle errors and retries correctly.
+- Avoid unbounded queries, N+1 database access, excessive sequential queries, and expensive synchronous processing.
+- Do not create generic abstractions that make simple code harder to understand.
+
+Use clean, readable, maintainable code rather than clever or unnecessarily complicated implementations.
+
+## PHASE 4 — STRONG VALIDATION & SECURITY
+
+Audit every public and authenticated API boundary.
+
+Verify:
+- Authentication, password hashing, session lifecycle, JWT expiry, refresh rotation, logout, and password-reset security.
+- Role-based permissions and resource-level authorization.
+- Tenant isolation using trusted authenticated identity and validated database relationships.
+- Prevention of client-controlled `hospitalId`, `userId`, role, or ownership escalation.
+- Input validation, type coercion, maximum lengths, numeric ranges, enums, nested objects, and unknown properties.
+- SQL/NoSQL injection, XSS, CSRF, SSRF, path traversal, unsafe file access, and command injection where relevant.
+- Rate limits, brute-force controls, anti-enumeration, safe error responses, and sensitive-data redaction.
+- File upload size, file count, content validation, MIME checks, storage permissions, and download authorization.
+- CORS, security headers, environment configuration, and secret management.
+- Audit logs for sensitive actions without logging credentials or unnecessary patient information.
+
+Validation must exist on the server even if the frontend already validates the same fields.
+
+Never allow a frontend-only permission check to substitute for backend authorization.
+
+## PHASE 5 — DATABASE PERSISTENCE & DATA INTEGRITY
+
+Trace each important user workflow from the form through the API and into the database.
+
+For every relevant entity, verify:
+- Correct Prisma/Mongoose model mapping.
+- Required fields, foreign keys, uniqueness constraints, indexes, and valid relationships.
+- Proper create, read, update, archive/delete, and list operations.
+- Persistence after a page refresh and after restarting the application where applicable.
+- Correct transaction boundaries and rollback behavior.
+- Prevention of duplicate records and concurrent-write inconsistencies.
+- Correct pagination and filtering against database data.
+- No accidental reliance on in-memory state, browser localStorage, hardcoded arrays, or mock responses for authoritative records.
+- Correct behavior when the database is unavailable or a write fails.
+
+Use only an explicitly approved test database for integration tests.
+
+Do not seed, update, or delete records in the production database for testing. Use synthetic fixtures in the test environment and verify cleanup is limited to those fixtures.
+
+### PostgreSQL and MongoDB consistency
+
+If both databases are used:
+- Identify which database is authoritative for each entity.
+- Document every mirror, synchronization, and fallback path.
+- Detect partial-write scenarios and inconsistent records.
+- Add safe retry, reconciliation, or outbox-based designs where justified.
+- Do not pretend two independent database writes are atomic.
+- Do not migrate or delete legacy data without an approved migration plan.
+
+### RLS and tenant isolation
+
+- Compare Prisma models, actual database tables, migrations, and RLS policies.
+- Check direct tenant tables, child tables, nullable tenant IDs, joins, functions, and background jobs.
+- Test access through an unprivileged PostgreSQL role.
+- Verify `NOSUPERUSER` and `NOBYPASSRLS`.
+- Do not treat superuser-based policy tests as proof of native RLS enforcement.
+- Keep production RLS changes blocked until separately approved.
+
+## PHASE 6 — PERFORMANCE & SCALABILITY
+
+Measure before optimizing.
+
+Audit:
+- Database query counts and execution plans for expensive queries.
+- Missing or redundant indexes.
+- N+1 queries and inefficient relation loading.
+- Unbounded API responses and missing pagination.
+- Repeated frontend requests, unnecessary re-renders, and oversized bundles.
+- Expensive transformations, duplicate calculations, and memory-intensive operations.
+- File upload memory use and large payload processing.
+- Connection pool settings and transaction duration.
+- Cache correctness, invalidation, and tenant isolation if caching exists.
+
+Use database indexes only when supported by actual query patterns and expected selectivity.
+
+Avoid premature caching, unsafe global caches, speculative infrastructure, and unnecessary architectural complexity.
+
+Record before-and-after measurements where practical. Never claim a performance improvement without evidence.
+
+## PHASE 7 — SMART ID GENERATION & CONCURRENCY
+
+Audit custom IDs, invoice numbers, patient identifiers, reference numbers, and session tokens.
+
+- Use cryptographically secure randomness for security-sensitive values.
+- Use database sequences, UUIDs, or suitable collision-resistant identifiers where appropriate.
+- Preserve existing public identifier formats unless a migration is explicitly approved.
+- Verify unique constraints and collision handling.
+- Test concurrent creation of records.
+- Ensure financial operations are idempotent where needed.
+- Use appropriate decimal precision for money; do not use floating-point arithmetic for authoritative financial totals.
+
+## PHASE 8 — COMPLETE FILE STRUCTURE & DOCUMENTATION
+
+First inspect the existing structure. Consolidate documentation without breaking references.
+
+Use a structure similar to the following where it fits the current repository:
+
+- `docs/README.md`
+- `docs/architecture/`
+- `docs/security/`
+- `docs/database/`
+- `docs/api/`
+- `docs/deployment/`
+- `docs/testing/`
+- `docs/audit/`
+- `docs/operations/`
+- `docs/cleanup-audit/`
+- `docs/archive/` for genuinely historical reports that should remain available
+
+Requirements:
+- Move relevant root-level Markdown reports into the appropriate `docs/` subdirectories.
+- Preserve the root `README.md` as the project entry point.
+- Preserve package-specific READMEs where they are useful for working inside that package.
+- Update all links, relative paths, references, and scripts that depend on moved files.
+- Maintain a document index and explain which reports are current versus historical.
+- Document setup, environment variables, database architecture, migrations, RLS, API contracts, authentication, RBAC, testing, deployment, backup/restore, and troubleshooting.
+- Never put real secrets, patient data, or credentials in documentation.
+
+Do not move every Markdown file indiscriminately. Files that tools require at a specific path must remain where they are unless all dependent tooling is safely updated.
+
+## PHASE 9 — UNUSED FILES & CLEANUP
+
+Do not delete files based only on filenames, age, or apparent lack of imports.
+
+For every proposed deletion:
+1. Search source imports and dynamic imports.
+2. Inspect package scripts, build configurations, Dockerfiles, CI workflows, Prisma migrations, seed scripts, tests, and documentation references.
+3. Check runtime-loaded assets, route discovery, plugin loading, and filesystem-based conventions.
+4. Confirm the file is not needed for rollback, recovery, historical evidence, or migration reproducibility.
+5. Record the evidence and risk in a cleanup report.
+
+Safe cleanup candidates may include verified duplicate generated artifacts or demonstrably unused files that have no runtime, build, migration, testing, documentation, or recovery role.
+
+Never delete:
+- Database migrations or migration history.
+- Environment templates required by setup.
+- Lockfiles.
+- Active or historically required security tests.
+- Backups or recovery bundles without explicit approval.
+- Git history or objects.
+- Existing documentation before confirming its value and updating references.
+
+Create `docs/audit/unused-files-review.md` with separate lists for:
+- Confirmed safe to delete.
+- Kept because a dependency exists.
+- Needs human approval.
+
+Delete only items that are conclusively safe and within this mission's scope. If uncertain, preserve the file.
+
+## PHASE 10 — DEPENDENCIES & BUILD HEALTH
+
+- Inspect frontend and backend dependencies separately.
+- Verify actual installed versions and advisory applicability.
+- Apply compatible security updates and justified overrides.
+- Keep package manifests and lockfiles consistent.
+- Avoid blind major upgrades.
+- Verify license findings based on actual package use.
+- Run production builds, type checking, linting, tests, and dependency audits.
+- Check Docker builds if the environment supports them.
+
+Do not hide vulnerabilities by suppressing scanner rules or excluding source directories.
+
+## PHASE 11 — END-TO-END FUNCTIONAL VERIFICATION
+
+Create a feature-to-test matrix for all existing major modules.
+
+Where supported, verify:
+1. Login and logout.
+2. Role-based access and cross-hospital isolation.
+3. Patient creation, editing, search, and profile persistence.
+4. Appointment booking, editing, cancellation, and status changes.
+5. Doctor, department, and staff workflows.
+6. Laboratory orders, samples, results, and reports.
+7. Pharmacy inventory, dispensing, and stock updates.
+8. Billing, invoices, payments, and financial calculations.
+9. IPD, emergency, and ambulance workflows.
+10. Insurance claims.
+11. Document uploads and authorized downloads.
+12. Notifications and audit logs.
+13. Dashboard totals, filters, and reports.
+14. Validation failures, unauthorized access, database errors, and concurrent requests.
+
+Adapt the matrix to actual modules discovered in the repository.
+
+For each workflow, verify:
+- UI interaction.
+- Actual network request.
+- Correct HTTP status and response.
+- Database write or read.
+- Correct authorization.
+- Persistence after refresh.
+- Correct error handling.
+
+Use automated browser/API/database tests where available. If manual testing is necessary, document the exact steps and evidence.
+
+Do not mark a workflow as working based solely on a successful page render or mocked unit test.
+
+## PHASE 12 — FINAL QUALITY GATE
+
+Run the available test suites, backend and frontend production builds, type checks, linting, database integration tests, and dependency audits.
+
+Compare results with the baseline. Verify the final diff and check for:
+- Introduced secrets.
+- Accidental data or configuration changes.
+- Broken links after documentation moves.
+- Missing imports or files.
+- Unintended API contract changes.
+- Regressions in existing modules.
+- New security or dependency findings.
+
+Create:
+- `docs/audit/FINAL-PROJECT-AUDIT-REPORT.md`
+- `docs/audit/TEST-AND-BUILD-RESULTS.md`
+- `docs/audit/SECURITY-AND-DATA-INTEGRITY.md`
+- `docs/audit/UNUSED-FILES-REVIEW.md`
+- `docs/README.md` as the documentation index.
+
+The final report must include:
+1. Architecture and file-structure summary.
+2. Actual bugs found and fixed, with file references.
+3. Security fixes and unresolved risks.
+4. Database persistence verification results.
+5. Performance findings and measured improvements.
+6. Files moved, retained, and safely deleted.
+7. Tests executed, exact commands, exit codes, failures, and skipped tests.
+8. Build, type-check, lint, and dependency-audit results.
+9. End-to-end workflows verified versus not verified.
+10. Outstanding blockers and production readiness recommendation.
+
+## EXECUTION STRATEGY
+
+Work in small, reviewable batches:
+1. Inspect and establish a baseline.
+2. Identify a specific defect or improvement.
+3. Explain the root cause.
+4. Make a minimal, safe change.
+5. Add regression coverage.
+6. Run the relevant checks.
+7. Review the diff.
+8. Update the report.
+9. Continue to the next batch.
+
+Do not stop after producing an audit report. Fix all safely actionable, confirmed defects systematically.
+
+If the project is too large for one session, maintain a progress checklist and resume from the last verified checkpoint. Do not report completion while unresolved critical defects or unverified core workflows remain.
+
+Start with Phase 0 and continue sequentially. Preserve existing data and working features. Stop before any production database modification, production RLS activation, Git history rewrite, force-push, or other operation requiring separate approval.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-16T11:02:26+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\MEET PATEL\Desktop\Inbox-Managment-main\frontend\src\i18n\index.ts (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\MEET PATEL\Desktop\Inbox-Managment-main\.env.example (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

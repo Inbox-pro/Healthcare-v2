@@ -1,0 +1,26 @@
+# Ignore version control and IDE files
+.git
+.gitignore
+.vscode
+.idea
+
+# Ignore dependency and build artifacts
+node_modules
+dist
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore environment and secret files
+.env
+.env.*
+!.env.example
+
+# Ignore test artifacts, logs, and scratch directories
+coverage
+*.log
+scratch
+*.dump
+*.sql
+*.tmp
+

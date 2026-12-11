@@ -1,0 +1,19 @@
+{
+  "name": "inbox-health-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inbox Health HMS - Hospital Management System",
+  "scripts": {
+    "test:unit": "npm --prefix backend run test:unit",
+    "test:unit:watch": "npm --prefix backend run test:unit:watch",
+    "test:unit:cov": "npm --prefix backend run test:unit:cov",
+    "test:smoke": "node load/runner.js load/scenarios/smoke.test.js",
+    "benchmark:all": "node load/engine/benchmark-all-endpoints.js",
+    "report:html": "node load/engine/generate-html-report.js",
+    "load:smoke": "node load/runner.js load/scenarios/smoke.test.js",
+    "load:normal": "node load/runner.js load/scenarios/load.test.js",
+    "load:stress": "node load/runner.js load/scenarios/stress.test.js",
+    "load:spike": "node load/runner.js load/scenarios/spike.test.js",
+    "load:soak": "node load/runner.js load/scenarios/soak.test.js"
+  }
+}

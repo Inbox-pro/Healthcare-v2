@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Primary Relational PostgreSQL Database Engine (Phase 3 Foundation)
+  postgres:
+    image: postgres:18-alpine
+    container_name: inbox_hms_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgrespassword}
+      POSTGRES_DB: ${POSTGRES_DB:-inbox_health_hms}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      # Init scripts run only on an empty volume; 00 creates the test and shadow databases.
+      # RLS policies are applied via Prisma migrations after tables are created.
+      - ./docker/postgres-dev-init/00_create_dev_databases.sql:/docker-entrypoint-initdb.d/00_create_dev_databases.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $${POSTGRES_DB:-inbox_health_hms}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
