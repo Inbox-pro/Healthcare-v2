@@ -16,7 +16,9 @@ const envFile = isTestEnv ? '../.env.test' : '../.env';
 const envPath = path.resolve(__dirname, envFile);
 dotenv.config({ path: envPath, override: true });
 
-export async function ensureAuthAccounts(app: any, logger: Logger) {
+// Not exported: this file must have no exports. Vercel takes any export here for the request
+// handler and exits with "Invalid export found in module" before the server starts listening.
+async function ensureAuthAccounts(app: any, logger: Logger) {
   // Only execute demo hospital seeding if explicitly enabled via SEED_DEMO_DATA=true.
   // Clean first-time Super Admin bootstrap must never auto-create business records.
   if (process.env.SEED_DEMO_DATA !== 'true') {
