@@ -171,6 +171,6 @@ async function bootstrap() {
   logger.log('--------------------------------------------');
 }
 
-if (require.main === module) {
-  bootstrap();
-}
+// Called unconditionally: Vercel imports this file instead of running it directly, so a
+// `require.main === module` check would leave the server unstarted there.
+bootstrap();
